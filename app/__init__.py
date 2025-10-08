@@ -1,0 +1,1 @@
+"""Insurance Document Validator API."""

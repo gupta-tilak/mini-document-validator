@@ -1,0 +1,2 @@
+# Only include .env in gitignore, not tracked
+.env
