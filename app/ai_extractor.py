@@ -1,10 +1,10 @@
-"""AI extraction service using Groq API."""
+"""AI extraction service using Google Gemini API."""
 
 import json
 import logging
 from typing import Dict, Any
 
-from groq import Groq
+import google.generativeai as genai
 
 from app.config import Settings
 from app.models import ExtractedData
@@ -16,11 +16,18 @@ class AIExtractor:
     """Service for extracting structured data from insurance documents using AI."""
 
     def __init__(self, settings: Settings):
-        """Initialize the AI extractor with Groq client."""
-        self.client = Groq(api_key=settings.groq_api_key)
-        self.model = settings.groq_model
-        self.temperature = settings.groq_temperature
-        self.max_tokens = settings.groq_max_tokens
+        """Initialize the AI extractor with Gemini client."""
+        genai.configure(api_key=settings.gemini_api_key)
+        self.model = genai.GenerativeModel(
+            model_name=settings.gemini_model,
+            generation_config={
+                "temperature": settings.gemini_temperature,
+                "max_output_tokens": settings.gemini_max_tokens,
+                "response_mime_type": "application/json",  # JSON mode for structured output
+            }
+        )
+        self.temperature = settings.gemini_temperature
+        self.max_tokens = settings.gemini_max_tokens
 
     def _create_extraction_prompt(self, document_text: str) -> str:
         """Create a precise prompt for AI extraction."""
@@ -54,7 +61,7 @@ Return the extracted data as a JSON object with the following structure:
 
     async def extract_data(self, document_text: str) -> ExtractedData:
         """
-        Extract structured data from document text using Groq AI.
+        Extract structured data from document text using Gemini AI.
         
         Args:
             document_text: Raw text of the insurance document
@@ -68,23 +75,11 @@ Return the extracted data as a JSON object with the following structure:
         try:
             prompt = self._create_extraction_prompt(document_text)
 
-            # Call Groq API with JSON mode for structured output
-            response = self.client.chat.completions.create(
-                model=self.model,
-                messages=[
-                    {
-                        "role": "system",
-                        "content": "You are a precise data extraction assistant. Always respond with valid JSON only.",
-                    },
-                    {"role": "user", "content": prompt},
-                ],
-                temperature=self.temperature,
-                max_tokens=self.max_tokens,
-                response_format={"type": "json_object"},  # Enable JSON mode
-            )
+            # Call Gemini API with JSON mode for structured output
+            response = self.model.generate_content(prompt)
 
             # Parse the AI response
-            content = response.choices[0].message.content
+            content = response.text
             logger.info(f"AI Response: {content}")
 
             # Parse JSON and validate with Pydantic

@@ -7,8 +7,8 @@ from app.config import Settings
 
 # Mark all tests in this module as integration tests (skip by default)
 pytestmark = pytest.mark.skipif(
-    True,  # Change to False when you have a valid GROQ_API_KEY in .env
-    reason="Integration tests require valid GROQ_API_KEY"
+    True,  # Change to False when you have a valid GEMINI_API_KEY in .env
+    reason="Integration tests require valid GEMINI_API_KEY"
 )
 
 

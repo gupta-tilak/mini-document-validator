@@ -1,17 +1,17 @@
 # Insurance Document Validator 🚢
 
-An AI-powered microservice for validating insurance documents using FastAPI and Groq LLM.
+An AI-powered microservice for validating insurance documents using FastAPI and Google Gemini.
 
 ## 📋 Overview
 
 This FastAPI application validates insurance documents by:
-1. **Extracting** structured data from raw document text using AI (Groq LLM)
+1. **Extracting** structured data from raw document text using AI (Google Gemini)
 2. **Validating** the extracted data against business rules
 3. **Returning** detailed validation results
 
 ## 🎯 Features
 
-- ✅ **AI-Powered Extraction**: Uses Groq's free LLM API with JSON mode for reliable structured output
+- ✅ **AI-Powered Extraction**: Uses Google Gemini API with JSON mode for reliable structured output
 - ✅ **Comprehensive Validation**: 4 business rules (date consistency, value check, vessel verification, completeness)
 - ✅ **Type-Safe**: Pydantic models for request/response validation
 - ✅ **Well-Tested**: Unit tests with pytest (90%+ coverage)
@@ -27,7 +27,7 @@ mini-document-validator/
 │   ├── __init__.py
 │   ├── config.py           # Configuration management with Pydantic Settings
 │   ├── models.py            # Pydantic models for API
-│   ├── ai_extractor.py      # AI extraction service using Groq
+│   ├── ai_extractor.py      # AI extraction service using Gemini
 │   └── validation.py        # Business validation logic
 ├── tests/
 │   ├── __init__.py
@@ -49,7 +49,7 @@ mini-document-validator/
 ### Prerequisites
 
 - Python 3.12+
-- Groq API key (free at https://console.groq.com)
+- Google Gemini API key (free at https://aistudio.google.com/apikey)
 
 ### 1. Clone and Setup
 
@@ -74,13 +74,13 @@ pip install -e ".[dev]"
 # Copy the example environment file
 cp .env.example .env
 
-# Edit .env and add your Groq API key
-# Get your free API key from: https://console.groq.com
+# Edit .env and add your Gemini API key
+# Get your free API key from: https://aistudio.google.com/apikey
 ```
 
 **.env file:**
 ```env
-GROQ_API_KEY=your-actual-groq-api-key-here
+GEMINI_API_KEY=your-actual-gemini-api-key-here
 ```
 
 ### 3. Run the Application
@@ -319,10 +319,10 @@ All configuration is managed through environment variables:
 
 | Variable | Description | Default | Required |
 |----------|-------------|---------|----------|
-| `GROQ_API_KEY` | Groq API key | - | ✅ Yes |
-| `GROQ_MODEL` | Groq model to use | `llama-3.3-70b-versatile` | No |
-| `GROQ_TEMPERATURE` | Model temperature | `0.1` | No |
-| `GROQ_MAX_TOKENS` | Max response tokens | `1024` | No |
+| `GEMINI_API_KEY` | Google Gemini API key | - | ✅ Yes |
+| `GEMINI_MODEL` | Gemini model to use | `gemini-2.5-flash` | No |
+| `GEMINI_TEMPERATURE` | Model temperature | `0.1` | No |
+| `GEMINI_MAX_TOKENS` | Max response tokens | `1024` | No |
 | `VALID_VESSELS_PATH` | Path to vessels JSON | `provided_assets/valid_vessels.json` | No |
 
 ## 🎨 Code Architecture
@@ -336,7 +336,7 @@ All configuration is managed through environment variables:
 
 ### Key Design Decisions
 
-1. **Groq instead of Gemini**: Free tier with excellent performance
+1. **Google Gemini**: Fast, efficient, and free tier with excellent performance
 2. **JSON Mode**: Ensures reliable structured output from LLM
 3. **Async/Await**: Async AI calls for better performance
 4. **Pydantic Settings**: Type-safe configuration management
@@ -382,7 +382,7 @@ with patch("main.ai_extractor") as mock:
 ## 📊 Technology Stack
 
 - **FastAPI**: Modern, fast web framework
-- **Groq**: Free LLM API with JSON mode support
+- **Google Gemini**: Free LLM API with JSON mode support
 - **Pydantic**: Data validation and settings management
 - **Pytest**: Testing framework
 - **Black**: Code formatter
@@ -397,8 +397,8 @@ with patch("main.ai_extractor") as mock:
 **Issue**: `ModuleNotFoundError: No module named 'app'`
 - **Solution**: Make sure you're running from the project root and have installed the package: `pip install -e .`
 
-**Issue**: `groq.AuthenticationError`
-- **Solution**: Check that your `.env` file has the correct `GROQ_API_KEY`
+**Issue**: `google.api_core.exceptions.InvalidArgument` or authentication errors
+- **Solution**: Check that your `.env` file has the correct `GEMINI_API_KEY`
 
 **Issue**: AI returns invalid JSON
 - **Solution**: The code handles this with proper error handling. Check logs for details.
@@ -412,6 +412,6 @@ This project is part of the Genoshi Backend Challenge assignment.
 
 ## 🙏 Acknowledgments
 
-- Groq for providing free LLM API
+- Google for providing free Gemini API
 - FastAPI team for the excellent framework
 - Genoshi for the interesting challenge

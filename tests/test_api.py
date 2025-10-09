@@ -10,7 +10,7 @@ from app.models import ExtractedData, ValidationResult
 
 
 # Mock environment variables before importing the app
-os.environ["GROQ_API_KEY"] = "test-api-key"
+os.environ["GEMINI_API_KEY"] = "test-api-key"
 
 from main import app
 
