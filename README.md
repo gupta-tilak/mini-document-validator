@@ -415,7 +415,3 @@ This project is part of the Genoshi Backend Challenge assignment.
 - Groq for providing free LLM API
 - FastAPI team for the excellent framework
 - Genoshi for the interesting challenge
-
----
-
-**Built with ❤️ for the Genoshi AI/Backend Engineer Assessment**
