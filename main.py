@@ -2,6 +2,7 @@
 
 import logging
 from contextlib import asynccontextmanager
+from functools import lru_cache
 
 from fastapi import FastAPI, HTTPException, status
 from fastapi.responses import JSONResponse
@@ -18,9 +19,23 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# Global instances
+# Global instances (for local development with lifespan)
 ai_extractor: AIExtractor = None
 validator: DocumentValidator = None
+
+
+@lru_cache()
+def get_ai_extractor() -> AIExtractor:
+    """Get or create AI extractor instance (cached for Vercel compatibility)."""
+    settings = get_settings()
+    return AIExtractor(settings)
+
+
+@lru_cache()
+def get_validator() -> DocumentValidator:
+    """Get or create validator instance (cached for Vercel compatibility)."""
+    settings = get_settings()
+    return DocumentValidator(settings.valid_vessels_path)
 
 
 @asynccontextmanager
@@ -28,6 +43,7 @@ async def lifespan(app: FastAPI):
     """
     Lifecycle manager for FastAPI application.
     Initializes services on startup and cleans up on shutdown.
+    Note: This works for local development but not on Vercel serverless.
     """
     global ai_extractor, validator
 
@@ -94,12 +110,16 @@ async def validate_document(request: DocumentRequest) -> DocumentValidationRespo
     try:
         logger.info("Processing document validation request")
 
+        # Get service instances (works on both local and Vercel)
+        extractor = ai_extractor if ai_extractor is not None else get_ai_extractor()
+        val = validator if validator is not None else get_validator()
+
         # Step 1: Extract data using AI
-        extracted_data = await ai_extractor.extract_data(request.document_text)
+        extracted_data = await extractor.extract_data(request.document_text)
         logger.info(f"Extracted data: {extracted_data.model_dump()}")
 
         # Step 2: Run validation rules
-        validation_results = validator.validate(extracted_data)
+        validation_results = val.validate(extracted_data)
         logger.info(f"Validation complete: {len(validation_results)} rules checked")
 
         # Step 3: Build and return response
