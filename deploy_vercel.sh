@@ -2,7 +2,14 @@
 
 # Quick deployment script for Vercel
 
-echo "🚀 Deploying Insurance Document Validator to Vercel..."
+echecho ""
+echo "� Important: Make sure to set GEMINI_API_KEY in Vercel:"
+echo "   1. Go to: https://vercel.com/dashboard"
+echo "   2. Select your project"
+echo "   3. Go to Settings → Environment Variables"
+echo "   4. Add: GEMINI_API_KEY = your_api_key"
+echo "   5. Select all environments (Production, Preview, Development)"
+echo ""Insurance Document Validator to Vercel..."
 echo ""
 
 # Check if Vercel CLI is installed
@@ -28,18 +35,18 @@ echo "  ✅ requirements.txt created"
 echo "  ✅ main.py entry point ready"
 echo ""
 
-# Check if GROQ_API_KEY is set locally
+# Check if GEMINI_API_KEY is set locally
 if [ -f .env ]; then
     echo "✅ .env file found"
-    if grep -q "GROQ_API_KEY" .env; then
-        echo "✅ GROQ_API_KEY found in .env"
+    if grep -q "GEMINI_API_KEY" .env; then
+        echo "✅ GEMINI_API_KEY found in .env"
     else
-        echo "⚠️  GROQ_API_KEY not found in .env"
+        echo "⚠️  GEMINI_API_KEY not found in .env"
         echo "   You'll need to add it in Vercel dashboard"
     fi
 else
     echo "⚠️  No .env file found"
-    echo "   You'll need to add GROQ_API_KEY in Vercel dashboard"
+    echo "   You'll need to add GEMINI_API_KEY in Vercel dashboard"
 fi
 
 echo ""
@@ -54,7 +61,7 @@ echo "✅ Deployment initiated!"
 echo ""
 echo "📝 Next steps:"
 echo "1. If this is your first deployment, set environment variables:"
-echo "   vercel env add GROQ_API_KEY"
+echo "   vercel env add GEMINI_API_KEY"
 echo ""
 echo "2. Deploy to production:"
 echo "   vercel --prod"

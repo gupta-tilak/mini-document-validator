@@ -67,8 +67,8 @@ else
     cp .env.example .env
     echo "✅ Created .env file from template"
     echo ""
-    echo "⚠️  IMPORTANT: Please edit .env and add your Groq API key!"
-    echo "   Get your free API key from: https://console.groq.com"
+    echo "⚠️  IMPORTANT: Please edit .env and add your Gemini API key!"
+    echo "   Get your free API key from: https://aistudio.google.com/apikey"
     echo ""
     read -p "Do you want to open .env now? (y/N) " -n 1 -r
     echo
@@ -96,8 +96,8 @@ echo "Next steps:"
 echo "1. Activate the virtual environment:"
 echo "   source .venv/bin/activate"
 echo ""
-echo "2. Make sure your Groq API key is set in .env:"
-echo "   GROQ_API_KEY=your-key-here"
+echo "2. Make sure your Gemini API key is set in .env:"
+echo "   GEMINI_API_KEY=your-key-here"
 echo ""
 echo "3. Start the server:"
 echo "   python main.py"

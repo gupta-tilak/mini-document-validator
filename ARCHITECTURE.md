@@ -32,7 +32,7 @@ This document provides a comprehensive view of the Insurance Document Validator'
 │  │  2. AI Extraction Service      │ │
 │  │     (app/ai_extractor.py)      │ │
 │  │                                │ │
-│  │  • Groq API Call              │ │
+│  │  • Gemini API Call            │ │
 │  │  • JSON Mode                  │ │
 │  │  • Prompt Engineering         │ │
 │  └────────────────────────────────┘ │
@@ -85,7 +85,7 @@ Key Components:
 ### Layer 2: Service Layer
 ```python
 A. AI Extractor (app/ai_extractor.py)
-   - Groq API integration
+   - Gemini API integration
    - Prompt construction
    - JSON parsing
    - Error handling
@@ -120,14 +120,14 @@ Settings Management:
 
 ## 🔌 External Dependencies
 
-### AI Service (Groq)
+### AI Service (Google Gemini)
 ```
 ┌─────────────────────────────┐
-│   Groq API                  │
-│   (https://api.groq.com)    │
+│   Google Gemini API         │
+│   (https://generativelang-  │
+│    uage.googleapis.com)     │
 │                             │
-│   Model: llama-3.3-70b-    │
-│          versatile          │
+│   Model: gemini-2.5-flash   │
 │                             │
 │   Features:                 │
 │   • JSON Mode              │
@@ -178,23 +178,23 @@ def _create_extraction_prompt(document_text: str) -> str:
     """
 ```
 
-### Step 2: Groq API Call
+### Step 2: Gemini API Call
 ```python
-response = client.chat.completions.create(
-    model="llama-3.3-70b-versatile",
-    messages=[
-        {"role": "system", "content": "You are a precise..."},
-        {"role": "user", "content": prompt}
-    ],
-    temperature=0.1,          # Low for consistency
-    max_tokens=1024,
-    response_format={"type": "json_object"}  # JSON Mode
-)
+response = model.generate_content(prompt)
+# Where model is configured as:
+# genai.GenerativeModel(
+#     model_name="gemini-2.5-flash",
+#     generation_config={
+#         "temperature": 0.1,
+#         "max_output_tokens": 1024,
+#         "response_mime_type": "application/json"
+#     }
+# )
 ```
 
 ### Step 3: Response Parsing
 ```python
-content = response.choices[0].message.content
+content = response.text
 extracted_dict = json.loads(content)
 return ExtractedData(**extracted_dict)  # Pydantic validation
 ```
@@ -319,11 +319,11 @@ class ValidationResult(BaseModel):
 
 ### Environment Variables
 ```bash
-GROQ_API_KEY=gsk_...          # Required
-GROQ_MODEL=llama-3.3-70b-versatile  # Optional
-GROQ_TEMPERATURE=0.1          # Optional
-GROQ_MAX_TOKENS=1024          # Optional
-VALID_VESSELS_PATH=...        # Optional
+GEMINI_API_KEY=AIza...       # Required
+GEMINI_MODEL=gemini-2.5-flash        # Optional
+GEMINI_TEMPERATURE=0.1       # Optional
+GEMINI_MAX_TOKENS=1024       # Optional
+VALID_VESSELS_PATH=...       # Optional
 ```
 
 ---
@@ -440,7 +440,7 @@ services:
 - Total Response: ~1-3 seconds
 
 ### Bottlenecks
-1. Groq API call (network latency)
+1. Gemini API call (network latency)
 2. JSON parsing
 3. File I/O (vessel list)
 
