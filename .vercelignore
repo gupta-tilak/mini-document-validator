@@ -1,0 +1,43 @@
+# Ignore virtual environments
+.venv/
+venv/
+env/
+
+# Ignore test files
+tests/
+test_*.py
+*_test.py
+.pytest_cache/
+
+# Ignore local env files
+.env
+.env.local
+
+# Ignore documentation
+*.md
+!README.md
+
+# Ignore Docker files
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Ignore build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Ignore IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore git
+.git/
+.gitignore
+
+# Ignore setup scripts
+setup.sh
+INSTALL_SUMMARY.sh
